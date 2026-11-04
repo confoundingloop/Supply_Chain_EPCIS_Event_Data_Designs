@@ -1,0 +1,78 @@
+{
+  "@context": [
+    "https://ref.gs1.org/standards/epcis/epcis-context.jsonld"
+  ],
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2026-11-04T17:57:11.36Z",
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-10-19T07:00:00-06:00",
+        "eventTimeZoneOffset": "-05:00",
+        "action": "OBSERVE",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/0614141000012/254/1"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/0614141000012"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/00614141000012/10/LOT-CORN-100",
+            "quantity": 100,
+            "uom": "KGM"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/0614141000012/254/1"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/0614145000018/254/1"
+          }
+        ]
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-10-20T08:00:00-06:00",
+        "eventTimeZoneOffset": "-05:00",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "disposition": "active",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/0614145000018/254/1"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/0614145000018"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/00614141000012/10/LOT-CORN-100",
+            "quantity": 100,
+            "uom": "KGM"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/0614141000012/254/1"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/0614145000018/254/1"
+          }
+        ]
+      }
+    ]
+  }
+}

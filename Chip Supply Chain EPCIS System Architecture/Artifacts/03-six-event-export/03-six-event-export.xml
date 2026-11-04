@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<epcis:EPCISDocument xmlns:epcis="urn:epcglobal:epcis:xsd:2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="2.0" creationDate="2026-11-04T17:57:11.36Z">
+  <EPCISBody>
+    <EventList>
+<ObjectEvent xmlns:cbvmda="urn:epcglobal:cbv:mda">
+        <eventTime>2026-10-19T07:00:00-06:00</eventTime>
+        <eventTimeZoneOffset>-05:00</eventTimeZoneOffset>
+        <action>OBSERVE</action>
+        <bizStep>https://ref.gs1.org/cbv/BizStep-shipping</bizStep>
+        <disposition>https://ref.gs1.org/cbv/Disp-in_transit</disposition>
+        <readPoint>
+          <id>https://id.gs1.org/414/0614141000012/254/1</id>
+        </readPoint>
+        <bizLocation>
+          <id>https://id.gs1.org/414/0614141000012</id>
+        </bizLocation>
+        <quantityList>
+          <quantityElement>
+            <epcClass>https://id.gs1.org/01/00614141000012/10/LOT-CORN-100</epcClass>
+            <quantity>100.0</quantity>
+            <uom>KGM</uom>
+          </quantityElement>
+        </quantityList>
+        <sourceList>
+          <source type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614141000012/254/1</source>
+        </sourceList>
+        <destinationList>
+          <destination type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614145000018/254/1</destination>
+        </destinationList>
+      </ObjectEvent>
+<ObjectEvent xmlns:cbvmda="urn:epcglobal:cbv:mda">
+        <eventTime>2026-10-20T08:00:00-06:00</eventTime>
+        <eventTimeZoneOffset>-05:00</eventTimeZoneOffset>
+        <action>OBSERVE</action>
+        <bizStep>https://ref.gs1.org/cbv/BizStep-receiving</bizStep>
+        <disposition>https://ref.gs1.org/cbv/Disp-active</disposition>
+        <readPoint>
+          <id>https://id.gs1.org/414/0614145000018/254/1</id>
+        </readPoint>
+        <bizLocation>
+          <id>https://id.gs1.org/414/0614145000018</id>
+        </bizLocation>
+        <quantityList>
+          <quantityElement>
+            <epcClass>https://id.gs1.org/01/00614141000012/10/LOT-CORN-100</epcClass>
+            <quantity>100.0</quantity>
+            <uom>KGM</uom>
+          </quantityElement>
+        </quantityList>
+        <sourceList>
+          <source type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614141000012/254/1</source>
+        </sourceList>
+        <destinationList>
+          <destination type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614145000018/254/1</destination>
+        </destinationList>
+      </ObjectEvent>
+<ObjectEvent xmlns:cbvmda="urn:epcglobal:cbv:mda">
+        <eventTime>2026-10-19T08:00:00-06:00</eventTime>
+        <eventTimeZoneOffset>-05:00</eventTimeZoneOffset>
+        <action>OBSERVE</action>
+        <bizStep>https://ref.gs1.org/cbv/BizStep-shipping</bizStep>
+        <disposition>https://ref.gs1.org/cbv/Disp-in_transit</disposition>
+        <readPoint>
+          <id>https://id.gs1.org/414/0614142000011/254/2</id>
+        </readPoint>
+        <bizLocation>
+          <id>https://id.gs1.org/414/0614142000011</id>
+        </bizLocation>
+        <quantityList>
+          <quantityElement>
+            <epcClass>https://id.gs1.org/01/00614142000011/10/LOT-OIL-001</epcClass>
+            <quantity>30.0</quantity>
+            <uom>KGM</uom>
+          </quantityElement>
+        </quantityList>
+        <sourceList>
+          <source type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614142000011/254/2</source>
+        </sourceList>
+        <destinationList>
+          <destination type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614145000018/254/12</destination>
+        </destinationList>
+      </ObjectEvent>
+<ObjectEvent xmlns:cbvmda="urn:epcglobal:cbv:mda">
+        <eventTime>2026-10-20T08:30:00-06:00</eventTime>
+        <eventTimeZoneOffset>-05:00</eventTimeZoneOffset>
+        <action>OBSERVE</action>
+        <bizStep>https://ref.gs1.org/cbv/BizStep-receiving</bizStep>
+        <disposition>https://ref.gs1.org/cbv/Disp-active</disposition>
+        <readPoint>
+          <id>https://id.gs1.org/414/0614145000018/254/12</id>
+        </readPoint>
+        <bizLocation>
+          <id>https://id.gs1.org/414/0614145000018</id>
+        </bizLocation>
+        <quantityList>
+          <quantityElement>
+            <epcClass>https://id.gs1.org/01/00614142000011/10/LOT-OIL-001</epcClass>
+            <quantity>30.0</quantity>
+            <uom>KGM</uom>
+          </quantityElement>
+        </quantityList>
+        <sourceList>
+          <source type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614142000011/254/2</source>
+        </sourceList>
+        <destinationList>
+          <destination type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614145000018/254/12</destination>
+        </destinationList>
+      </ObjectEvent>
+<ObjectEvent xmlns:cbvmda="urn:epcglobal:cbv:mda">
+        <eventTime>2026-10-21T05:00:00-06:00</eventTime>
+        <eventTimeZoneOffset>-05:00</eventTimeZoneOffset>
+        <action>OBSERVE</action>
+        <bizStep>https://ref.gs1.org/cbv/BizStep-shipping</bizStep>
+        <disposition>https://ref.gs1.org/cbv/Disp-in_transit</disposition>
+        <readPoint>
+          <id>https://id.gs1.org/414/0614143000010/254/1</id>
+        </readPoint>
+        <bizLocation>
+          <id>https://id.gs1.org/414/0614143000010</id>
+        </bizLocation>
+        <quantityList>
+          <quantityElement>
+            <epcClass>https://id.gs1.org/01/00614143000010/10/LOT-SALT-001</epcClass>
+            <quantity>5.0</quantity>
+            <uom>KGM</uom>
+          </quantityElement>
+        </quantityList>
+        <sourceList>
+          <source type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614143000010/254/1</source>
+        </sourceList>
+        <destinationList>
+          <destination type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614145000018/254/13</destination>
+        </destinationList>
+      </ObjectEvent>
+<ObjectEvent xmlns:cbvmda="urn:epcglobal:cbv:mda">
+        <eventTime>2026-10-22T08:00:00-06:00</eventTime>
+        <eventTimeZoneOffset>-05:00</eventTimeZoneOffset>
+        <action>OBSERVE</action>
+        <bizStep>https://ref.gs1.org/cbv/BizStep-receiving</bizStep>
+        <disposition>https://ref.gs1.org/cbv/Disp-active</disposition>
+        <readPoint>
+          <id>https://id.gs1.org/414/0614145000018/254/13</id>
+        </readPoint>
+        <bizLocation>
+          <id>https://id.gs1.org/414/0614145000018</id>
+        </bizLocation>
+        <quantityList>
+          <quantityElement>
+            <epcClass>https://id.gs1.org/01/00614143000010/10/LOT-SALT-001</epcClass>
+            <quantity>5.0</quantity>
+            <uom>KGM</uom>
+          </quantityElement>
+        </quantityList>
+        <sourceList>
+          <source type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614143000010/254/1</source>
+        </sourceList>
+        <destinationList>
+          <destination type="https://ref.gs1.org/cbv/SDT-location">https://id.gs1.org/414/0614145000018/254/13</destination>
+        </destinationList>
+      </ObjectEvent>
+    </EventList>
+  </EPCISBody>
+</epcis:EPCISDocument>
