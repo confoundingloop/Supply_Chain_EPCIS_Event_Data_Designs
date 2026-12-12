@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-This handbook explains a batch-level chip supply chain modeled with EPCIS 2.0 standards. It introduces the identifiers, locations, events, and traceability relationships used in the example, then describes how to extend the model from ingredient receiving through manufacturing and distribution.
+This handbook explains a fictional, batch-level chip supply chain modeled with EPCIS 2.0. It introduces the identifiers, locations, events, and traceability relationships used in the example, then describes how to extend the model from ingredient receiving through manufacturing and distribution.
 
 The product is generic **Restaurant Style Lime & Sea Salt chips**. The four purchased ingredients are corn masa flour, sunflower oil, sea salt, and a prepared lime seasoning blend. Internal process water may be used in manufacturing, but it is not modeled as a fifth purchased supplier lot. The design follows ingredient and finished-product lots; it does not serialize individual bags.
 
@@ -24,6 +24,94 @@ The current manually generated EPCIS document covers steps 1 and 2 for all four 
 ## Operational overview
 
 The operational network represents the physical movement of ingredients and finished goods between seven modeled facilities. Each ingredient supplier ships one lot to the chip manufacturer. The manufacturer receives the four lots, transforms them into one finished-product lot, and sends that lot through the distribution center to the retailer. Only the four supplier shipments and four manufacturer receipts are present in the current eight-event document; the transformation and downstream movements remain planned stages.
+
+
+### EPCIS Event Configuration Template
+Reusable reference for configuring event nodes in the OpenEPCIS Event
+Data Designer.
+
+Complete the applicable fields for each event. Leave optional fields
+blank when they do not apply. Event-specific material inputs and outputs
+are configured separately where applicable.
+WHEN --- Event identification and time
+  Field                    Value
+  Name
+  Description
+  Event Count
+  WebURI
+  Identifier syntax
+  Event Type
+  Ordinary
+  Event ID
+  Event Time type
+  Event Time
+  Event Time zone offset
+  Record Time              
+WHERE --- Event location
+  Field               Value
+  Read Point
+  Business Location   
+WHY --- Business context
+  Field                    Value
+  Business Step
+  Disposition
+  Persistent Disposition
+  Business Transactions    
+HOW --- Event conditions
+  Field         Value
+  Conditions
+  Sensor Data   
+OTHER --- Additional information
+  Field                Value
+  Certification Info
+  Extensions
+  ILMD
+  Transformation ID    
+Event-specific details
+Use this section for information that varies by event and is not part of
+the shared configuration fields.
+
+  Detail                              Value
+  Event type / purpose
+  Inputs or observed objects
+  Input identifiers and quantities
+  Output identifiers and quantities
+  Source / destination
+  Additional notes                    
+Validation checklist
+- [ ] Required fields are completed.
+- [ ] Identifiers use the intended syntax and correct GS1 identifiers.
+- [ ] Event time and time-zone offset are checked together.
+- [ ] Read Point and Business Location represent the intended
+  locations.
+- [ ] Business Step and Disposition match the event's meaning.
+- [ ] Optional fields are populated only when applicable.
+- [ ] Generated EPCIS JSON is inspected.
+- [ ] Event structure, identifiers, quantities, and units are
+  validated.
+
+Great. This is exactly what we need. The form supports a static lot number and a variable weight quantity.
+
+Let's configure the corn masa flour identifier.
+
+### Class input
+
+| Field          | Value                                                    |
+| -------------- | -------------------------------------------------------- |
+| Name           | Corn Masa Flour Input                                    |
+| Description    | Corn masa flour consumed in tortilla chip manufacturing. |
+| (01) GTIN      | `00614141000012`                                         |
+| Batch/Lot mode | Static                                                   |
+| Batch/Lot      | `LOT-CORN-100`                                           |
+| Quantity type  | Variable Measure Quantity                                |
+| Quantity       | `100`                                                    |
+| Unit           | kilogram (KGM)                                           |
+
+Important: Select Static for Batch/Lot. We already have an established lot number from the supplier receiving event. We want to reference that exact lot, not generate a random one or a range.
+
+Enter these values and submit the identifier.
+
+Then tell me whether it appears on the Designer canvas. We'll use the same process for the remaining materials.
 
 ### GLN network map
 
@@ -269,6 +357,247 @@ The complete ecosystem model and an organization's visibility view answer differ
 2. **Manufacturer visibility view — 11 events:** includes the four supplier shipping events explicitly shared with the manufacturer, the manufacturer's four receiving events, the transformation, finished-goods storage, and finished-goods shipping. It excludes distribution-center and retailer events unless the scenario explicitly states that those partners shared them with the manufacturer.
 
 These are two views or documents derived from one event set, not separate supply chains. The manufacturer view represents an assumed information-sharing arrangement; it is not an access-control feature of the Designer. Make the sharing assumptions explicit when presenting the view.
+
+### Figures to Reference
+
+<img width="820" height="851" alt="image" src="https://github.com/user-attachments/assets/bb0ca49c-15a0-44a1-8f65-9c51cfcffaf7" />
+
+# Future State
+
+## Milestone 3: Define the Finished Product and Manufacturing Transformation
+
+**Status:** Batch design established. TransformationEvent implementation pending.
+
+### 1. Milestone objective
+
+Model the manufacturing transformation of four received ingredient lots into one finished-product lot of unbranded tortilla chips.
+
+The model uses lot-level traceability. Individual retail bags and serialized packaging are outside the scope of this milestone.
+
+### 2. Manufacturing process
+
+The planned production sequence is:
+
+1. Hydrate and mix corn masa flour with water.
+2. Sheet and cut the dough into chip shapes.
+3. Bake to reduce moisture.
+4. Fry in sunflower oil.
+5. Apply sea salt and lime-flavored seasoning.
+6. Cool the finished chips.
+
+This represents a traditional baked-then-fried tortilla chip process.
+
+### 3. Production batch inputs
+
+The batch uses 100 kg of corn masa flour as its production basis.
+
+| Material | Identifier | Quantity | Source |
+|---|---|---:|---|
+| Corn masa flour | LOT-CORN-100 | 100 kg | Supplier |
+| Sunflower oil | LOT-OIL-001 | 24 kg | Supplier |
+| Sea salt | LOT-SALT-001 | 2 kg | Supplier |
+| Lime seasoning powder | LOT-LIME-001 | 2 kg | Supplier |
+| Process water | WATER-PROCESS-001 | 130 kg | Internal facility supply |
+| **Total material input** | | **258 kg** | |
+
+Only the quantities required for this batch are consumed. The remaining quantities in the existing ingredient lots remain available as inventory.
+
+**Water representation:** Water is included as a manufacturing input because it is physically consumed during production. It is not included in the supplier shipping or receiving events because it is supplied internally by the manufacturer's facility. It will be represented as a class-level quantity input, without inventing an external supplier or separate water lot.
+
+### 4.0 Transformation Event Steps
+
+
+We'll build the remaining identifiers one at a time. Start by selecting Identifiers → Class Identifier.
+
+For every identifier, use Variable Measure Quantity and select kilogram (KGM).
+
+## 1. Sunflower Oil Input
+
+Next to create
+
+| Designer field               | Value                                                  |
+| ---------------------------- | ------------------------------------------------------ |
+| Name                         | Sunflower Oil Input                                    |
+| Description                  | Sunflower oil consumed in tortilla chip manufacturing. |
+| Select Identifier Type       | LGTIN (AI 01 + batch/lot)                              |
+| (01) GTIN                    | `00614142000011`                                       |
+| Batch/Lot                    | Static                                                 |
+| Batch/Lot value              | `LOT-OIL-001`                                          |
+| Quantity type                | Variable Measure Quantity                              |
+| Number of Objects / Quantity | `24`                                                   |
+| Unit                         | kilogram (KGM)                                         |
+
+## 2. Sea Salt Input
+
+| Designer field               | Value                                             |
+| ---------------------------- | ------------------------------------------------- |
+| Name                         | Sea Salt Input                                    |
+| Description                  | Sea salt consumed in tortilla chip manufacturing. |
+| Select Identifier Type       | LGTIN (AI 01 + batch/lot)                         |
+| (01) GTIN                    | `00614143000010`                                  |
+| Batch/Lot                    | Static                                            |
+| Batch/Lot value              | `LOT-SALT-001`                                    |
+| Quantity type                | Variable Measure Quantity                         |
+| Number of Objects / Quantity | `2`                                               |
+| Unit                         | kilogram (KGM)                                    |
+
+## 3. Lime Seasoning Input
+
+| Designer field               | Value                                                   |
+| ---------------------------- | ------------------------------------------------------- |
+| Name                         | Lime Seasoning Input                                    |
+| Description                  | Lime seasoning consumed in tortilla chip manufacturing. |
+| Select Identifier Type       | LGTIN (AI 01 + batch/lot)                               |
+| (01) GTIN                    | `00614144000019`                                        |
+| Batch/Lot                    | Static                                                  |
+| Batch/Lot value              | `LOT-LIME-001`                                          |
+| Quantity type                | Variable Measure Quantity                               |
+| Number of Objects / Quantity | `2`                                                     |
+| Unit                         | kilogram (KGM)                                          |
+
+## 4. Process Water Input
+
+| Designer field               | Value                                                                      |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| Name                         | Process Water Input                                                        |
+| Description                  | Water supplied internally and consumed during tortilla chip manufacturing. |
+| Select Identifier Type       | GTIN, no serial (AI 01)                                                    |
+| (01) GTIN                    | `09520000000020`                                                           |
+| Quantity type                | Variable Measure Quantity                                                  |
+| Number of Objects / Quantity | `130`                                                                      |
+| Unit                         | kilogram (KGM)                                                             |
+
+No batch/lot is needed for water in this model.
+
+## 5. Finished Tortilla Chips Output
+
+| Designer field               | Value                                                                      |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| Name                         | Finished Tortilla Chips                                                    |
+| Description                  | Bulk finished tortilla chips produced by the manufacturing transformation. |
+| Select Identifier Type       | LGTIN (AI 01 + batch/lot)                                                  |
+| (01) GTIN                    | `09520000000011`                                                           |
+| Batch/Lot                    | Static                                                                     |
+| Batch/Lot value              | `LOT-CHIP-001`                                                             |
+| Quantity type                | Variable Measure Quantity                                                  |
+| Number of Objects / Quantity | `118.5`                                                                    |
+| Unit                         | kilogram (KGM)                                                             |
+
+## Final transformation quantities
+
+Inputs
+
+| Material        | Quantity |
+| --------------- | -------- |
+| Corn masa flour | 100 KGM  |
+| Sunflower oil   | 24 KGM   |
+| Sea salt        | 2 KGM    |
+| Lime seasoning  | 2 KGM    |
+| Process water   | 130 KGM  |
+| Total input     | 258 KGM  |
+
+Output
+
+Finished tortilla chips
+
+118.5 KGM
+
+### 4.1 Finished-product identity
+
+| Attribute | Value |
+|---|---|
+| Product | Unbranded tortilla chips |
+| GTIN | 9520000000011 |
+| Lot | LOT-CHIP-001 |
+| Identifier | LGTIN |
+| Planned quantity | 118.5 KGM |
+| Product state | Bulk, unpackaged |
+
+**Identifier rationale:**
+
+- The GTIN identifies the finished tortilla chip product.
+- The lot identifies this specific production batch.
+- The GTIN uses the GS1 demonstration prefix 952 for educational purposes. It is not a commercial company assignment.
+- The finished product remains bulk and unpackaged to maintain the project's lot-level traceability scope.
+
+### 5. Finished-product yield calculation
+
+The planned yield uses a published tortilla-chip industry example based on 100 kg of corn flour.
+
+The example assumes:
+
+| Finished-product component | Quantity |
+|---|---:|
+| Corn solids | 89 kg |
+| Absorbed sunflower oil | 24 kg |
+| Residual moisture | 1.5 kg |
+| Sea salt | 2 kg |
+| **Base finished chips** | **116.5 kg** |
+
+Our model adds 2 kg of lime seasoning powder:
+
+**116.5 kg + 2 kg = 118.5 kg**
+
+Therefore:
+
+**Planned finished-product output = 118.5 KGM**
+
+#### Water and material balance
+
+The 100 kg of corn masa flour is modeled as containing approximately 89 kg of corn solids and 11 kg of initial moisture.
+
+The production process adds 130 kg of water. The simplified mass balance is:
+
+| Material balance | Quantity |
+|---|---:|
+| Total input | 258 kg |
+| Finished product | 118.5 kg |
+| Implied water and other process losses | 139.5 kg |
+
+The 139.5 kg difference is modeled primarily as water removed during baking and frying. This simplified calculation assumes the salt, seasoning, and absorbed oil are fully retained and does not separately account for rejected chips, crumbs, or other process losses.
+
+**Yield qualification:** The 118.5 kg output is an engineering estimate based on an industry formulation example, not a measured production result or guaranteed manufacturing yield.
+
+### 6. TransformationEvent design
+
+The next implementation milestone is to create one EPCIS 2.0 `TransformationEvent`.
+
+The event will represent the conversion of the five material inputs into the finished-product lot.
+
+**Inputs:**
+- Four existing ingredient LGTINs, with their respective consumed quantities.
+- Process water as a class-level quantity input.
+
+**Output:**
+- Finished-product LGTIN: GTIN 9520000000011 + lot LOT-CHIP-001.
+- Quantity: 118.5 KGM.
+
+**Manufacturing context:**
+- Location: Manufacturer facility GLN 0614145000018.
+- Business process: Manufacturing transformation.
+- Event type: `TransformationEvent`.
+
+The four ingredient lots retain their existing identities. The transformation creates a new finished-product identity rather than treating the finished chips as one of the original ingredient lots.
+
+### 7. Next milestone
+
+**Milestone 4: Create and validate the TransformationEvent.**
+
+Implementation steps:
+
+1. Define the finished-product LGTIN in the OpenEPCIS Designer.
+2. Configure the four ingredient inputs and their consumed quantities.
+3. Configure process water as a class-level quantity input.
+4. Connect the inputs to the finished-product output.
+5. Generate the EPCIS JSON and inspect the resulting event.
+6. Validate the input and output identifiers, quantities, and transformation relationships.
+
+The expected result is one TransformationEvent connecting the four received ingredient lots and internally supplied process water to the 118.5 kg finished tortilla chip lot.
+
+---
+
+**Reference note:** This milestone defines the planned manufacturing model. The TransformationEvent has not yet been created or validated in the OpenEPCIS Designer.
+
 
 ## References
 
