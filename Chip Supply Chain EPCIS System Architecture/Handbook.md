@@ -4,7 +4,7 @@
 
 This handbook illustrates a batch level chip supply chain model in EPCIS 2.0 format. It introduces the identifiers, locations, events, and traceability relationships used in the example, then describes how to extend the model from ingredient receiving through manufacturing and distribution.
 
-The product is generic lime chips. The four purchased ingredients are corn masa flour, sunflower oil, sea salt, and a prepared lime seasoning blend. Internal process water may be used in manufacturing, but it is not modeled as a fifth purchased supplier lot. The design follows ingredient and finished-product lots; it does not serialize individual bags.
+The product is generic lime chips. The four purchased ingredients are corn masa flour, sunflower oil, sea salt, and a prepared lime seasoning blend. Internal process water may be used in manufacturing, but it is not modeled as a fifth purchased supplier lot. The design follows ingredient and finished product lots, it does not serialize individual bags.
 
 All organizations, identifiers, quantities, dates, and records in this example are fictional demonstration data. The example GLNs and GTINs must not be interpreted as proof of GS1 allocation or as records of real operations.
 
