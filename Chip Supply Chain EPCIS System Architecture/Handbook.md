@@ -603,5 +603,5 @@ The expected result is one TransformationEvent connecting the four received ingr
 
 - [GS1 GLN glossary](https://ref.gs1.org/glossary/gln)
 - [GS1 Digital Link URI syntax](https://ref.gs1.org/standards/digital-link/uri-syntax/1.7.0/)
-- [OpenEPCIS Event Data Designer](https://tools.openepcis.io/ui/)
+- [OpenEPCIS](https://tools.openepcis.io/ui/)
 - [Pain Points and Insights](Pain%20Points%20and%20Insights.md) contains additional implementation observations that may be useful when troubleshooting the Designer.
